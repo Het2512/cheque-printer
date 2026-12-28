@@ -1,49 +1,213 @@
-NAVY, BLUE, INK, MUTED, BG, LINE = (
-    "#312E81", "#7C3AED", "#1E1B3A", "#5F5A7A", "#F4F2FF", "#DDD6FE")
+
+# ChequeFlow Premium Fintech Theme
+
+NAVY = "#172554"
+BLUE = "#2563EB"
+INK = "#172033"
+MUTED = "#64748B"
+BG = "#F3F6FC"
+LINE = "#E2E8F0"
+CYAN = "#06B6D4"
+GREEN = "#10B981"
 
 
 def _sheet(bg, surface, field, ink, muted, line, title, head):
-    """Every surface gets an explicit colour, so Windows dark mode cannot mix in."""
     return f"""
-QWidget {{ font-family: "Segoe UI"; font-size: 10pt; color: {ink}; }}
-QMainWindow, QStackedWidget, QDialog, QMessageBox {{ background: {bg}; }}
-QLabel, QCheckBox {{ background: transparent; }}
-#title {{ font-size: 22pt; font-weight: 700; color: {title}; }}
-#stat {{ font-size: 19pt; font-weight: 700; color: {title}; }}
-#heading {{ font-weight: 600; color: {title}; }}
-#subtitle {{ color: {muted}; }}
-#card {{ background: {surface}; border: 1px solid {line};
-    border-top: 4px solid #8B5CF6; border-radius: 12px; }}
-QLineEdit, QComboBox, QTextEdit {{ background: {field}; color: {ink};
-    border: 1px solid {line}; border-radius: 6px; padding: 6px;
-    selection-background-color: #7C3AED; selection-color: white; }}
-QLineEdit:focus, QComboBox:focus {{ border: 2px solid #8B5CF6; }}
-QComboBox QAbstractItemView {{ background: {field}; color: {ink};
-    selection-background-color: #7C3AED; selection-color: white; }}
-QTableWidget {{ background: {surface}; color: {ink}; border: 1px solid {line};
-    gridline-color: {line}; selection-background-color: #7C3AED; selection-color: white; }}
-QHeaderView::section, QTableCornerButton::section {{ background: {head}; color: {title};
-    border: none; border-right: 1px solid {line}; padding: 7px; font-weight: 600; }}
-QPushButton {{ color: white; border: none; border-radius: 8px; padding: 9px 18px;
-    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #7C3AED, stop:1 #DB2777); }}
-QPushButton:hover {{ background: #6D28D9; }}
-QPushButton:disabled {{ background: {line}; color: {muted}; }}
-QProgressBar {{ background: {field}; border: 1px solid {line}; border-radius: 6px;
-    text-align: center; }}
-QProgressBar::chunk {{ background: #14B8A6; border-radius: 5px; }}
-QStatusBar {{ background: {surface}; color: {muted}; }}
-QToolTip {{ background: {field}; color: {ink}; }}
-#sidebar {{ background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-    stop:0 #312E81, stop:1 #701A75); }}
-#sidebar QLabel {{ color: white; }}
-#brand {{ font-size: 18pt; font-weight: 700; }}
-#sidebar QPushButton {{ background: transparent; color: #E9E5FF;
-    text-align: left; padding: 11px 14px; }}
-#sidebar QPushButton:hover {{ background: rgba(255,255,255,0.14); color: white; }}
-#sidebar QPushButton:checked {{ background: #14B8A6; color: #062A26; font-weight: 700; }}
+QWidget {{
+    font-family: "Segoe UI";
+    font-size: 10pt;
+    color: {ink};
+}}
+
+QMainWindow, QStackedWidget, QDialog, QMessageBox {{
+    background: {bg};
+}}
+
+QLabel, QCheckBox {{
+    background: transparent;
+}}
+
+#title {{
+    font-size: 23pt;
+    font-weight: 700;
+    color: {title};
+}}
+
+#stat {{
+    font-size: 21pt;
+    font-weight: 700;
+    color: {title};
+}}
+
+#heading {{
+    font-size: 12pt;
+    font-weight: 650;
+    color: {title};
+}}
+
+#subtitle {{
+    color: {muted};
+}}
+
+#card {{
+    background: {surface};
+    border: 1px solid {line};
+    border-top: 3px solid {BLUE};
+    border-radius: 12px;
+}}
+
+QLineEdit, QComboBox, QTextEdit {{
+    background: {field};
+    color: {ink};
+    border: 1px solid {line};
+    border-radius: 7px;
+    padding: 8px;
+    selection-background-color: {BLUE};
+    selection-color: white;
+}}
+
+QLineEdit:focus, QComboBox:focus, QTextEdit:focus {{
+    border: 2px solid {BLUE};
+}}
+
+QComboBox QAbstractItemView {{
+    background: {field};
+    color: {ink};
+    selection-background-color: {BLUE};
+    selection-color: white;
+}}
+
+QTableWidget {{
+    background: {surface};
+    alternate-background-color: {bg};
+    color: {ink};
+    border: 1px solid {line};
+    gridline-color: {line};
+    selection-background-color: #DBEAFE;
+    selection-color: #172554;
+    border-radius: 8px;
+}}
+
+QHeaderView::section {{
+    background: {head};
+    color: {title};
+    border: none;
+    border-bottom: 1px solid {line};
+    padding: 10px;
+    font-weight: 650;
+}}
+
+QPushButton {{
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 9px 17px;
+    font-weight: 600;
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0 {BLUE}, stop:1 {CYAN}
+    );
+}}
+
+QPushButton:hover {{
+    background: #1D4ED8;
+}}
+
+QPushButton:pressed {{
+    background: #1E40AF;
+}}
+
+QPushButton:disabled {{
+    background: {line};
+    color: {muted};
+}}
+
+QProgressBar {{
+    background: {field};
+    border: 1px solid {line};
+    border-radius: 6px;
+    text-align: center;
+    min-height: 15px;
+}}
+
+QProgressBar::chunk {{
+    background: {CYAN};
+    border-radius: 5px;
+}}
+
+QStatusBar {{
+    background: {surface};
+    color: {muted};
+}}
+
+QToolTip {{
+    background: {ink};
+    color: white;
+    border: none;
+    padding: 5px;
+}}
+
+#sidebar {{
+    background: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 #0F172A, stop:1 #172554
+    );
+}}
+
+#sidebar QLabel {{
+    color: #E2E8F0;
+}}
+
+#brand {{
+    font-size: 19pt;
+    font-weight: 700;
+    color: white;
+}}
+
+#sidebar QPushButton {{
+    background: transparent;
+    color: #CBD5E1;
+    text-align: left;
+    padding: 11px 14px;
+    border-radius: 7px;
+    font-weight: 500;
+}}
+
+#sidebar QPushButton:hover {{
+    background: #263B60;
+    color: white;
+}}
+
+#sidebar QPushButton:checked {{
+    background: #2563EB;
+    color: white;
+    font-weight: 700;
+}}
+
 """
 
 
-STYLESHEET = _sheet(BG, "#FFFFFF", "#FFFFFF", INK, MUTED, LINE, NAVY, "#EDE9FE")
-DARK = _sheet("#151226", "#201C38", "#2A2547", "#F1EEFF", "#BDB5DD", "#453E6B",
-              "#FFFFFF", "#2F2955")
+# LIGHT THEME
+STYLESHEET = _sheet(
+    "#F3F6FC",
+    "#FFFFFF",
+    "#FFFFFF",
+    "#172033",
+    "#64748B",
+    "#E2E8F0",
+    "#172554",
+    "#EFF6FF"
+)
+
+
+# DARK THEME
+DARK = _sheet(
+    "#0F172A",
+    "#1E293B",
+    "#263449",
+    "#F1F5F9",
+    "#94A3B8",
+    "#334155",
+    "#F8FAFC",
+    "#263449"
+)

@@ -1,5 +1,6 @@
 import sqlite3
 import sys
+from theme import STYLESHEET, DARK
 
 from PyQt6.QtWidgets import QApplication, QMessageBox
 
@@ -28,3 +29,7 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
+app = QApplication(sys.argv)
+app.setStyleSheet(STYLESHEET)
+app.setStyleSheet(DARK)
