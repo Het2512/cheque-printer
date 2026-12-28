@@ -1,7 +1,6 @@
 import sqlite3
 import sys
-from theme import STYLESHEET, DARK
-
+from frontend.theme import STYLESHEET, DARK
 from PyQt6.QtWidgets import QApplication, QMessageBox
 
 from backend.settings_service import get_settings
